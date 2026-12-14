@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Personal notes (not for the repo)
+handoff-*.md
+
+# Local-only folders
+demo-video/
+original/
+OLD-*/
+.claude/
+
+# Older versions and source art; index.html is the only page
+gentlereminders*.html
+shiba-inu.svg
