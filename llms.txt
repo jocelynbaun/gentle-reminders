@@ -1,0 +1,21 @@
+# Breakup Pause & Breathe
+
+> A free, single-page web app for the moment you want to text your ex. Press one button to start a calming pause timer with a breathing cue, gentle redirects, and a fresh reminder. No sign-up, no ads, and nothing is saved on a server.
+
+## The app
+
+- [Breakup Pause & Breathe](https://breakup-pause.vercel.app/): the whole app, one page.
+
+## What it does
+
+- Pause timer: 10, 20, 30 or 45 minutes with a breathing cue (4 seconds in, 6 seconds out) and a shiba to breathe along with.
+- Redirects while the urge passes: draw it, write it without sending it, or move your body.
+- "Caught in a loop?": notice the thought loop, name the loudest feeling, take three slow breaths, then return to a kind reminder.
+- Gentle reminders about grief, self-worth and no contact, rotating every 30 minutes.
+- Light and dark mode.
+
+## Good to know
+
+- Built for people recovering from a breakup who are practicing no contact. It is a self-help tool, not therapy or medical advice.
+- Runs entirely in the browser. Your timer and settings stay on your device.
+- Made by an independent designer as a personal project.
