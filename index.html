@@ -4,7 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>Gentle reminders</title>
+<title>Breakup Pause &amp; Breathe: a gentle timer for the urge to text your ex</title>
+<meta name="description" content="A free breakup pause timer. Press it the moment you want to text your ex: breathe with a shiba, try a gentle redirect, and let the urge pass. No sign-up.">
+<link rel="canonical" href="https://breakup-pause.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Breakup Pause &amp; Breathe">
+<meta property="og:title" content="Breakup Pause &amp; Breathe">
+<meta property="og:description" content="A free breakup pause timer. Press it the moment you want to text your ex: breathe with a shiba, try a gentle redirect, and let the urge pass. No sign-up.">
+<meta property="og:url" content="https://breakup-pause.vercel.app/">
+<meta property="og:image" content="https://breakup-pause.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A white shiba inu with the words Breakup Pause and Breathe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Breakup Pause &amp; Breathe">
+<meta name="twitter:description" content="A free breakup pause timer. Press it the moment you want to text your ex: breathe with a shiba, try a gentle redirect, and let the urge pass. No sign-up.">
+<meta name="twitter:image" content="https://breakup-pause.vercel.app/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Breakup Pause & Breathe",
+  "url": "https://breakup-pause.vercel.app/",
+  "description": "A free pause timer for the urge to text an ex after a breakup. Breathe with a shiba, try a gentle redirect such as drawing or writing without sending, and let the urge pass.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "inLanguage": "en"
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -263,6 +293,9 @@
   .step h2:focus { outline: none; }
   .step .chip-row { margin-top: 24px; max-width: 24rem; } /* six feelings sit three per row */
   .step .chip { font-size: 17px; padding: 12px 20px; }
+  .about { margin-top: 56px; padding-top: 28px; width: 100%; max-width: 26rem; border-top: 1px solid var(--muted); text-align: center; color: var(--muted); }
+  .about h1 { margin: 0 0 6px; font-family: var(--font); font-size: 15px; font-weight: 700; color: var(--ink); }
+  .about p { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 500; }
 </style>
 </head>
 <body data-state="home">
@@ -297,6 +330,7 @@
   </button>
 
   <main>
+    <noscript><p style="text-align:center;font-family:sans-serif">Breakup Pause &amp; Breathe needs JavaScript. It is a free pause timer and breathing guide for the urge to text your ex.</p></noscript>
     <!-- the white shiba (shared by every screen) -->
     <div class="stage">
       <div class="ring" aria-hidden="true"></div>
@@ -425,6 +459,11 @@
       </div>
     
       <button class="loop-btn" id="loop" type="button">Caught in a loop?</button>
+
+      <footer class="about">
+        <h1>Breakup Pause &amp; Breathe</h1>
+        <p>A free pause timer for the moment you want to text your ex. Breathe with a shiba, try a gentle redirect, and let the urge pass. No sign-up, and nothing is saved on a server.</p>
+      </footer>
     </section>
 
     <!-- LOOP: notice -->
