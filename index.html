@@ -83,18 +83,18 @@
     background: radial-gradient(circle, rgba(255,179,200,.55) 0%, rgba(232,220,255,.35) 55%, transparent 72%);
     opacity: 0; transition: opacity 1.2s ease;
   }
-  [data-state="pause"] .ring { opacity: 1; animation: ring 10s ease-in-out infinite; }
+  [data-state="pause"] .ring, [data-state="return"] .ring { opacity: 1; animation: ring 10s ease-in-out infinite; }
   @keyframes ring { 0% { transform: scale(.88);} 40% { transform: scale(1.12);} 100% { transform: scale(.88);} }
   #shiba { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
   .hop, .breath, .headgrp, #tail, .ear, .eyes-open { transform-box: fill-box; }
   .hop, .breath { transform-origin: 50% 100%; }
-  [data-state="pause"] .breath { animation: breathe 10s ease-in-out infinite; }
+  [data-state="pause"] .breath, [data-state="return"] .breath { animation: breathe 10s ease-in-out infinite; }
   @keyframes breathe { 0% { transform: scale(1);} 40% { transform: scale(1.04);} 100% { transform: scale(1);} }
 
   .headgrp { transform-origin: 50% 92%; animation: tilt 7s ease-in-out infinite; }
   @keyframes tilt { 0%,100% { transform: rotate(-1.2deg);} 50% { transform: rotate(1.2deg);} }
-  [data-state="pause"] .headgrp { animation-duration: 10s; }
+  [data-state="pause"] .headgrp, [data-state="return"] .headgrp { animation-duration: 10s; }
 
   #ear-left  { transform-origin: 45% 92%; animation: twitch-l 8s infinite; }
   #ear-right { transform-origin: 55% 92%; animation: twitch-r 8s 3.5s infinite; }
@@ -109,8 +109,8 @@
   .eyes-open { transform-origin: 50% 50%; animation: blink 5s infinite; }
   @keyframes blink { 0%,93%,100% { transform: scaleY(1);} 96% { transform: scaleY(.08);} }
   .eyes-closed, .mouth-open, .sparkles { display: none; }
-  [data-state="pause"] .eyes-open, [data-state="done"] .eyes-open { display: none; }
-  [data-state="pause"] .eyes-closed, [data-state="done"] .eyes-closed { display: inline; }
+  [data-state="pause"] .eyes-open, [data-state="return"] .eyes-open, [data-state="done"] .eyes-open { display: none; }
+  [data-state="pause"] .eyes-closed, [data-state="return"] .eyes-closed, [data-state="done"] .eyes-closed { display: inline; }
   [data-state="done"] .mouth-smile { display: none; }
   [data-state="done"] .mouth-open, [data-state="done"] .sparkles { display: inline; }
   [data-state="done"] .hop { animation: hop .8s ease-in-out infinite; }
@@ -120,7 +120,8 @@
 
   /* ---------- screens ---------- */
   .screen { display: none; flex-direction: column; align-items: center; width: 100%; }
-  [data-state="home"] #home, [data-state="pause"] #pause, [data-state="done"] #done { display: flex; animation: appear .6s ease both; }
+  [data-state="home"] #home, [data-state="pause"] #pause, [data-state="done"] #done,
+  [data-state="notice"] #notice, [data-state="name"] #name, [data-state="return"] #return { display: flex; animation: appear .6s ease both; }
   @keyframes appear { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: none;} }
 
   #msg {
@@ -250,6 +251,18 @@
   #time { font-family: var(--display); font-weight: 400; letter-spacing: .01em; }
   #done h2 { font-family: var(--display); font-weight: 400; }
   .cta b { font-weight: 700; }
+
+  /* ---------- "Caught in a loop?" flow ---------- */
+  .loop-btn {
+    margin-top: 40px; padding: 14px 28px; border-radius: 999px; font-size: 18px; font-weight: 700;
+    background: var(--card); color: var(--ink); border: 2.5px solid var(--line); box-shadow: var(--shadow);
+  }
+  .loop-btn:hover { transform: translateY(-2px); }
+  .step h2 { margin: 8px 0 0; font-size: clamp(26px, 6.5vw, 36px); line-height: 1.25; }
+  .step p { margin: 12px 0 0; font-size: 18px; line-height: 1.45; max-width: 20em; }
+  .step h2:focus { outline: none; }
+  .step .chip-row { margin-top: 24px; max-width: 24rem; } /* six feelings sit three per row */
+  .step .chip { font-size: 17px; padding: 12px 20px; }
 </style>
 </head>
 <body data-state="home">
@@ -410,6 +423,40 @@
           <button class="chip" role="radio" data-min="45" aria-checked="false" type="button">45 min</button>
         </div>
       </div>
+    
+      <button class="loop-btn" id="loop" type="button">Caught in a loop?</button>
+    </section>
+
+    <!-- LOOP: notice -->
+    <section id="notice" class="screen step" aria-label="Notice">
+      <h2 tabindex="-1">There's the loop.</h2>
+      <p>You caught it. Noticing is the first step out.</p>
+      <button class="btn" id="to-name" type="button">Next</button>
+      <button class="link back" type="button" style="margin-top:14px">Not now</button>
+    </section>
+
+    <!-- LOOP: name -->
+    <section id="name" class="screen step" aria-label="Name the feeling">
+      <h2 tabindex="-1">Underneath, I feel ___.</h2>
+      <p>Tap the loudest one.</p>
+      <div class="chip-row">
+        <button class="chip feel" type="button">not chosen</button>
+        <button class="chip feel" type="button">sad</button>
+        <button class="chip feel" type="button">lonely</button>
+        <button class="chip feel" type="button">helpless</button>
+        <button class="chip feel" type="button">angry</button>
+        <button class="chip feel" type="button">not sure</button>
+      </div>
+      <button class="link back" type="button" style="margin-top:22px">Not now</button>
+    </section>
+
+    <!-- LOOP: return -->
+    <section id="return" class="screen step" aria-label="Three breaths">
+      <h2 tabindex="-1">Hand on your chest.</h2>
+      <p id="feeling"></p>
+      <p id="breath-cue" style="font-weight:700; font-size:26px">Breathe in…</p>
+      <p id="breath-count">Breath 1 of 3</p>
+      <button class="link" id="skip" type="button" style="margin-top:18px">Skip</button>
     </section>
 
     <!-- PAUSE -->
@@ -508,7 +555,7 @@
 
   /* ---------- duration chips ---------- */
   let minutes = store.get("gr.minutes", 20);
-  const chips = [...document.querySelectorAll(".chip")];
+  const chips = [...document.querySelectorAll(".chip[data-min]")];
   function paintChips() {
     chips.forEach((c) => c.setAttribute("aria-checked", String(Number(c.dataset.min) === minutes)));
   }
@@ -542,7 +589,7 @@
   let startAt = 0, endAt = 0, tickId = null, lastCue = "", lastCalm = -1;
   const cueEl = $("cue"), timeEl = $("time"), barEl = $("bar"), calmEl = $("calm");
 
-  function setState(s) { body.dataset.state = s; }
+  function setState(s) { body.dataset.state = s; window.scrollTo(0, 0); }
   function fmt(ms) {
     const s = Math.max(0, Math.ceil(ms / 1000));
     return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
@@ -582,9 +629,46 @@
     setState("done"); document.title = "You made it ⭐"; chime();
   }
   function goHome() {
-    clearInterval(tickId); tickId = null; store.del("gr.session");
+    clearInterval(tickId); tickId = null; store.del("gr.session"); stopBreaths();
     setState("home"); document.title = MESSAGES[mi];
   }
+
+  /* ---------- "Caught in a loop?" : notice, name, return ---------- */
+  const BREATHS = 3;
+  let breathId = null;
+
+  function stopBreaths() { clearInterval(breathId); breathId = null; }
+  function step(name) {
+    setState(name); document.title = "Gentle reminders";
+    const heading = document.querySelector("#" + name + " h2");
+    if (heading) heading.focus({ preventScroll: true });
+  }
+  // the loop ends on the reminders screen, with a fresh reminder
+  function endLoop() {
+    mi = (mi + 1) % MESSAGES.length;
+    msgEl.textContent = MESSAGES[mi];
+    goHome();
+  }
+  function startReturn(feeling) {
+    $("feeling").textContent = feeling === "not sure"
+      ? "Not knowing is okay. You can still pause."
+      : "Feeling " + feeling + " makes sense. You can feel it without acting on it.";
+    step("return"); restartBreathing(); warmAudio();
+    const from = Date.now();
+    const update = () => {
+      const t = (Date.now() - from) / 1000;
+      if (t >= BREATHS * BREATH_CYCLE) return endLoop();
+      $("breath-cue").textContent = (t % BREATH_CYCLE) < BREATH_IN ? "Breathe in…" : "Breathe out…";
+      $("breath-count").textContent = "Breath " + (Math.floor(t / BREATH_CYCLE) + 1) + " of " + BREATHS;
+    };
+    stopBreaths(); update(); breathId = setInterval(update, 250);
+  }
+
+  $("loop").addEventListener("click", () => { step("notice"); });
+  $("to-name").addEventListener("click", () => step("name"));
+  document.querySelectorAll(".feel").forEach((b) => b.addEventListener("click", () => startReturn(b.textContent)));
+  $("skip").addEventListener("click", endLoop);
+  document.querySelectorAll(".back").forEach((b) => b.addEventListener("click", goHome));
 
   $("start").addEventListener("click", () => begin(minutes));
   $("plus").addEventListener("click", () => { endAt += 5 * 60000; store.set("gr.session", { startAt, endAt }); tick(); });
